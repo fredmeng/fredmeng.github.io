@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Friendly, reliable handyman services across Sydney. English, Mandarin, Cantonese-style Chinese communication and Taiwanese Hokkien.">
+  <meta name="theme-color" content="#173b35">
+  <title>Sydney Handy Help | Reliable Local Handyman</title>
+  <style>
+    :root{--ink:#18332e;--muted:#62736e;--green:#1f5a4d;--lime:#d7edb5;--cream:#f7f7f1;--white:#fff;--line:#e3e9e2;--orange:#e9a35b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:var(--cream);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.18rem;font-weight:850;letter-spacing:-.04em;text-decoration:none}.brand span{color:var(--green)}
+    .navright{display:flex;align-items:center;gap:22px}.navlinks{display:flex;gap:20px}.navlinks a{text-decoration:none;font-size:.92rem;font-weight:650;color:#52635d}
+    .lang{border:1px solid #cad6ce;border-radius:999px;background:white;padding:9px 12px;color:var(--ink);font-weight:700}
+    .hero{padding:76px 0 68px;background:radial-gradient(circle at 82% 22%,#e2edcf 0,transparent 28%),linear-gradient(120deg,#f7f7f1 0%,#edf3e9 100%)}
+    .heroGrid{display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e6efdf;color:var(--green);padding:7px 13px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:20px 0}.hero p{font-size:1.12rem;color:#53665f;max-width:590px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;padding:13px 21px;font-weight:800;transition:.2s}
+    .primary{background:var(--green);color:white}.primary:hover{background:#123f35;transform:translateY(-2px)}.secondary{border:1px solid #c8d5cc;background:white}
+    .heroCard{background:var(--green);color:white;border-radius:28px;padding:32px;min-height:340px;position:relative;overflow:hidden;box-shadow:0 24px 60px #173b3520}
+    .heroCard:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff35;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 35px #ffffff0d,0 0 0 70px #ffffff0a}
+    .toolIcon{font-size:4.4rem;margin-bottom:22px}.heroCard h2{font-size:1.8rem;line-height:1.15;max-width:300px;letter-spacing:-.04em}.heroCard p{color:#d4e5dc;font-size:.98rem;max-width:280px}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:6px 11px;font-size:.8rem;color:#f0f7f1}
+    section{padding:76px 0}.sectionHead{max-width:650px;margin-bottom:34px}.kicker{color:var(--green);font-weight:850;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.sectionHead h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.055em;margin:10px 0}.sectionHead p{color:var(--muted);font-size:1.02rem}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:190px}.service .ico{font-size:1.8rem}.service h3{margin:13px 0 6px;font-size:1.08rem}.service p{margin:0;color:var(--muted);font-size:.94rem}
+    .band{background:#eaf0e7}.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:22px}.info{background:white;border:1px solid var(--line);border-radius:22px;padding:28px}.info h3{font-size:1.25rem;margin:0 0 18px}.detail{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}.detail:last-child{border:0}.detail span:first-child{color:var(--muted)}
+    .areas{display:flex;gap:9px;flex-wrap:wrap}.area{background:#edf3e9;border-radius:99px;padding:9px 13px;font-size:.9rem;font-weight:700}
+    .languageBox{background:var(--green);color:white;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px}.languageBox p{color:#d8e8df;margin:6px 0 0}.languageBox strong{font-size:1.2rem}
+    .contact{background:#173b35;color:white}.contact .sectionHead p{color:#c9d9d1}.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.contactCard{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:26px}.contactCard p{color:#d3e0da}.contactLine{padding:13px 0;border-bottom:1px solid #ffffff25}.contactLine:last-child{border:0}.contactLine small{display:block;color:#b9cec4;margin-bottom:3px}.contactLine a{font-weight:750;text-decoration:none}
+    footer{padding:24px 0;background:#102c27;color:#b7c9c0;font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){.nav{height:auto;min-height:70px}.navlinks{display:none}.hero{padding:52px 0}.heroGrid,.twoCol,.contactGrid{grid-template-columns:1fr}.heroGrid{gap:28px}.heroCard{min-height:280px}.services{grid-template-columns:1fr 1fr}section{padding:58px 0}.languageBox{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.services{grid-template-columns:1fr}.hero h1{font-size:2.8rem}.detail{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">SYDNEY <span>HANDY HELP.</span></a>
+    <div class="navright">
+      <nav class="navlinks"><a href="#services" data-i18n="navServices">Services</a><a href="#hours" data-i18n="navHours">Hours & Areas</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+      <select class="lang" id="language" aria-label="Choose language">
+        <option value="en">English</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">Your friendly local handyman</span>
+        <h1 data-i18n="heroTitle">Small jobs.<br>Done properly.</h1>
+        <p data-i18n="heroText">A reliable, practical helping hand for home repairs, installations and those jobs on your to-do list. Friendly service across Sydney, with communication in English, Chinese and Taiwanese Hokkien.</p>
+        <div class="actions"><a class="btn primary" href="#contact" data-i18n="cta">Get in touch</a><a class="btn secondary" href="#services" data-i18n="viewServices">Explore services</a></div>
+      </div>
+      <div class="heroCard">
+        <div class="toolIcon">🛠️</div>
+        <h2 data-i18n="cardTitle">A helping hand around your home.</h2>
+        <p data-i18n="cardText">Thoughtful, tidy and dependable help for everyday home maintenance.</p>
+        <div class="pillrow"><span class="pill">English</span><span class="pill">中文</span><span class="pill">台語</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionHead"><span class="kicker" data-i18n="servicesKicker">What I can help with</span><h2 data-i18n="servicesTitle">Practical help for the jobs that matter.</h2><p data-i18n="servicesIntro">From quick fixes to small home projects, get in touch to discuss the job and check availability.</p></div>
+      <div class="services">
+        <article class="service"><div class="ico">🔧</div><h3 data-i18n="s1t">General repairs</h3><p data-i18n="s1p">Minor household fixes, adjustments, loose handles, hinges and everyday maintenance.</p></article>
+        <article class="service"><div class="ico">🖼️</div><h3 data-i18n="s2t">Wall hanging & mounting</h3><p data-i18n="s2p">Pictures, mirrors, shelves and selected fixtures, subject to wall type and load.</p></article>
+        <article class="service"><div class="ico">🪑</div><h3 data-i18n="s3t">Furniture assembly</h3><p data-i18n="s3p">Flat-pack furniture, shelving and simple household assembly.</p></article>
+        <article class="service"><div class="ico">🚪</div><h3 data-i18n="s4t">Doors & fittings</h3><p data-i18n="s4p">Minor door, cupboard, drawer and hardware adjustments.</p></article>
+        <article class="service"><div class="ico">🌿</div><h3 data-i18n="s5t">Outdoor upkeep</h3><p data-i18n="s5p">Small outdoor maintenance tasks, basic garden tidy-ups and simple fixes.</p></article>
+        <article class="service"><div class="ico">📋</div><h3 data-i18n="s6t">Odd jobs & more</h3><p data-i18n="s6p">Have a small job not listed here? Send a description or photo to ask.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="hours">
+    <div class="wrap">
+      <div class="sectionHead"><span class="kicker" data-i18n="detailsKicker">Good to know</span><h2 data-i18n="detailsTitle">Clear hours. Local service.</h2><p data-i18n="detailsIntro">Please contact me before booking. Exact availability and travel coverage can be confirmed for each job.</p></div>
+      <div class="twoCol">
+        <div class="info"><h3 data-i18n="hoursTitle">Service hours</h3>
+          <div class="detail"><span data-i18n="weekday">Monday – Friday</span><strong>8:00 am – 5:00 pm</strong></div>
+          <div class="detail"><span data-i18n="saturday">Saturday</span><strong data-i18n="byAppointment">By appointment</strong></div>
+          <div class="detail"><span data-i18n="sunday">Sunday & public holidays</span><strong data-i18n="closed">Closed</strong></div>
+          <div class="detail"><span data-i18n="booking">Booking</span><strong data-i18n="bookingText">Appointment required</strong></div>
+        </div>
+        <div class="info"><h3 data-i18n="areasTitle">Sydney service areas</h3>
+          <p data-i18n="areasIntro">Based in Sydney. Service area to be confirmed depending on job size and travel.</p>
+          <div class="areas"><span class="area" data-i18n="area1">Inner West</span><span class="area" data-i18n="area2">City & surrounds</span><span class="area" data-i18n="area3">Eastern Suburbs</span><span class="area" data-i18n="area4">Lower North Shore</span><span class="area" data-i18n="area5">Other areas by request</span></div>
+        </div>
+      </div>
+      <div class="languageBox" style="margin-top:22px"><div><strong data-i18n="languageTitle">Easy communication, in your language.</strong><p data-i18n="languageText">Speak comfortably in English, Mandarin Chinese or Taiwanese Hokkien (台語).</p></div><div style="font-size:2rem">💬</div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contactGrid">
+        <div class="sectionHead"><span class="kicker" style="color:#c8e5a8" data-i18n="contactKicker">Let's get it sorted</span><h2 data-i18n="contactTitle">Tell me what needs fixing.</h2><p data-i18n="contactIntro">Send a message with a short description, your suburb and (if helpful) a photo. I’ll get back to you to discuss the job, timing and quote.</p><a class="btn" style="background:var(--lime);color:var(--ink);margin-top:12px" href="mailto:YOUR-EMAIL@example.com" data-i18n="emailCta">Email me</a></div>
+        <div class="contactCard">
+          <div class="contactLine"><small data-i18n="phoneLabel">Phone / WhatsApp</small><a href="tel:+61400000000">0400 000 000</a></div>
+          <div class="contactLine"><small>Email</small><a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></div>
+          <div class="contactLine"><small data-i18n="locationLabel">Location</small><strong data-i18n="locationText">Sydney, New South Wales, Australia</strong></div>
+          <div class="contactLine"><small data-i18n="responseLabel">Response</small><strong data-i18n="responseText">Usually within 1 business day</strong></div>
+          <p style="font-size:.82rem;margin-bottom:0" data-i18n="disclaimer">Please note: licensed electrical, plumbing, gas and other regulated work will be referred to appropriately licensed tradespeople where required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Sydney Handy Help</span><span data-i18n="footer">Reliable help around your home · Sydney, Australia</span></div></footer>
+
+<script>
+const translations = {
+en:{
+navServices:"Services",navHours:"Hours & Areas",navContact:"Contact",eyebrow:"Your friendly local handyman",heroTitle:"Small jobs.<br>Done properly.",heroText:"A reliable, practical helping hand for home repairs, installations and those jobs on your to-do list. Friendly service across Sydney, with communication in English, Chinese and Taiwanese Hokkien.",cta:"Get in touch",viewServices:"Explore services",cardTitle:"A helping hand around your home.",cardText:"Thoughtful, tidy and dependable help for everyday home maintenance.",servicesKicker:"What I can help with",servicesTitle:"Practical help for the jobs that matter.",servicesIntro:"From quick fixes to small home projects, get in touch to discuss the job and check availability.",s1t:"General repairs",s1p:"Minor household fixes, adjustments, loose handles, hinges and everyday maintenance.",s2t:"Wall hanging & mounting",s2p:"Pictures, mirrors, shelves and selected fixtures, subject to wall type and load.",s3t:"Furniture assembly",s3p:"Flat-pack furniture, shelving and simple household assembly.",s4t:"Doors & fittings",s4p:"Minor door, cupboard, drawer and hardware adjustments.",s5t:"Outdoor upkeep",s5p:"Small outdoor maintenance tasks, basic garden tidy-ups and simple fixes.",s6t:"Odd jobs & more",s6p:"Have a small job not listed here? Send a description or photo to ask.",detailsKicker:"Good to know",detailsTitle:"Clear hours. Local service.",detailsIntro:"Please contact me before booking. Exact availability and travel coverage can be confirmed for each job.",hoursTitle:"Service hours",weekday:"Monday – Friday",saturday:"Saturday",sunday:"Sunday & public holidays",byAppointment:"By appointment",closed:"Closed",booking:"Booking",bookingText:"Appointment required",areasTitle:"Sydney service areas",areasIntro:"Based in Sydney. Service area to be confirmed depending on job size and travel.",area1:"Inner West",area2:"City & surrounds",area3:"Eastern Suburbs",area4:"Lower North Shore",area5:"Other areas by request",languageTitle:"Easy communication, in your language.",languageText:"Speak comfortably in English, Mandarin Chinese or Taiwanese Hokkien (台語).",contactKicker:"Let's get it sorted",contactTitle:"Tell me what needs fixing.",contactIntro:"Send a message with a short description, your suburb and (if helpful) a photo. I’ll get back to you to discuss the job, timing and quote.",emailCta:"Email me",phoneLabel:"Phone / WhatsApp",locationLabel:"Location",locationText:"Sydney, New South Wales, Australia",responseLabel:"Response",responseText:"Usually within 1 business day",disclaimer:"Please note: licensed electrical, plumbing, gas and other regulated work will be referred to appropriately licensed tradespeople where required.",footer:"Reliable help around your home · Sydney, Australia"
+},
+"zh-TW":{
+navServices:"服務項目",navHours:"服務時間與區域",navContact:"聯絡方式",eyebrow:"您在雪梨值得信賴的居家幫手",heroTitle:"居家大小事，<br>放心交給我。",heroText:"提供親切、可靠的居家維修、安裝及日常雜務服務。服務範圍涵蓋雪梨，可使用英文、中文及台語溝通。",cta:"立即聯絡",viewServices:"查看服務項目",cardTitle:"讓居家大小事變得更簡單。",cardText:"細心、整潔、可靠，協助處理日常居家維護工作。",servicesKicker:"服務項目",servicesTitle:"各種居家大小事，提供實用協助。",servicesIntro:"從簡單修繕到小型居家工程，歡迎聯絡討論需求及確認時間。",s1t:"一般居家修繕",s1p:"簡易居家維修、調整、把手、鉸鏈及日常維護。",s2t:"牆面掛設與安裝",s2p:"掛畫、鏡子、層架及部分居家配件，視牆面材質與承重條件而定。",s3t:"家具組裝",s3p:"DIY 組合家具、層架及簡易家具組裝。",s4t:"門窗與五金配件",s4p:"門片、櫥櫃、抽屜及五金配件的簡易調整。",s5t:"戶外簡易維護",s5p:"小型戶外維護、基本庭院整理及簡易修繕。",s6t:"其他居家雜務",s6p:"有其他未列出的工作？歡迎傳送文字說明或照片詢問。",detailsKicker:"服務資訊",detailsTitle:"服務時間清楚，雪梨在地服務。",detailsIntro:"預約前請先聯絡。實際可服務時間及交通範圍將依工作內容確認。",hoursTitle:"服務時間",weekday:"星期一至星期五",saturday:"星期六",sunday:"星期日及公眾假期",byAppointment:"需預約",closed:"休息",booking:"預約方式",bookingText:"請事先預約",areasTitle:"雪梨服務區域",areasIntro:"以雪梨為服務據點，實際服務區域依工作內容及交通距離確認。",area1:"內西區",area2:"市中心及周邊",area3:"東區",area4:"北岸南段",area5:"其他區域歡迎詢問",languageTitle:"用熟悉的語言，輕鬆溝通。",languageText:"可使用英文、中文（普通話）及台灣閩南語（台語）溝通。",contactKicker:"歡迎聯絡",contactTitle:"告訴我您需要處理什麼。",contactIntro:"請簡單描述工作內容、所在 suburb（區域），也可附上照片。我會回覆您，進一步確認工作細節、時間及報價。",emailCta:"寄送電子郵件",phoneLabel:"電話 / WhatsApp",locationLabel:"服務地點",locationText:"澳洲新南威爾斯州雪梨",responseLabel:"回覆時間",responseText:"通常於一個工作天內回覆",disclaimer:"提醒：依法須由持牌技師執行的電力、水管、瓦斯及其他管制工程，將轉介給具備相關執照的專業人員。",footer:"可靠的居家幫手 · 澳洲雪梨"
+},
+"zh-CN":{
+navServices:"服务项目",navHours:"服务时间与区域",navContact:"联系方式",eyebrow:"您在悉尼值得信赖的居家帮手",heroTitle:"居家大小事，<br>放心交给我。",heroText:"提供亲切、可靠的居家维修、安装及日常杂务服务。服务范围涵盖悉尼，可使用英语、中文及台湾闽南语沟通。",cta:"立即联系",viewServices:"查看服务项目",cardTitle:"让居家大小事变得更简单。",cardText:"细心、整洁、可靠，协助处理日常居家维护工作。",servicesKicker:"服务项目",servicesTitle:"各种居家大小事，提供实用协助。",servicesIntro:"从简单修缮到小型居家工程，欢迎联系讨论需求及确认时间。",s1t:"一般居家修缮",s1p:"简易居家维修、调整、把手、铰链及日常维护。",s2t:"墙面悬挂与安装",s2p:"挂画、镜子、置物架及部分居家配件，视墙面材质与承重条件而定。",s3t:"家具组装",s3p:"DIY 组合家具、置物架及简易家具组装。",s4t:"门窗与五金配件",s4p:"门板、橱柜、抽屉及五金配件的简易调整。",s5t:"户外简易维护",s5p:"小型户外维护、基本庭院整理及简易修缮。",s6t:"其他居家杂务",s6p:"有其他未列出的工作？欢迎发送文字说明或照片咨询。",detailsKicker:"服务信息",detailsTitle:"服务时间清楚，悉尼本地服务。",detailsIntro:"预约前请先联系。实际可服务时间及交通范围将根据工作内容确认。",hoursTitle:"服务时间",weekday:"星期一至星期五",saturday:"星期六",sunday:"星期日及公众假期",byAppointment:"需预约",closed:"休息",booking:"预约方式",bookingText:"请提前预约",areasTitle:"悉尼服务区域",areasIntro:"以悉尼为服务据点，实际服务区域根据工作内容及交通距离确认。",area1:"内西区",area2:"市中心及周边",area3:"东区",area4:"北岸南段",area5:"其他区域欢迎咨询",languageTitle:"用熟悉的语言，轻松沟通。",languageText:"可使用英语、中文（普通话）及台湾闽南语沟通。",contactKicker:"欢迎联系",contactTitle:"告诉我您需要处理什么。",contactIntro:"请简单描述工作内容、所在 suburb（区域），也可以附上照片。我会回复您，进一步确认工作细节、时间及报价。",emailCta:"发送电子邮件",phoneLabel:"电话 / WhatsApp",locationLabel:"服务地点",locationText:"澳大利亚新南威尔士州悉尼",responseLabel:"回复时间",responseText:"通常在一个工作日内回复",disclaimer:"提醒：依法须由持牌技师执行的电力、水管、燃气及其他管制工程，将转介给具备相关执照的专业人员。",footer:"可靠的居家帮手 · 澳大利亚悉尼"
+}};
+function setLanguage(lang){
+  const dict=translations[lang]||translations.en;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(dict[key]!==undefined) el.innerHTML=dict[key];
+  });
+  localStorage.setItem("handyman-language",lang);
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("year").textContent=new Date().getFullYear();
+const saved=localStorage.getItem("handyman-language")||"en";
+document.getElementById("language").value=saved;
+setLanguage(saved);
+</script>
+</body>
+</html>
