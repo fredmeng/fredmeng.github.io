@@ -21,7 +21,7 @@ function drawLinesSequentially(coords, delay = 2000) {
       lineString.pushPoint(end);
 
       const polyline = new H.map.Polyline(lineString, {
-        style: { lineWidth: 4, strokeColor: 'rgba(0, 128, 255, 0.7)' }
+        style: { lineWidth: 4, strokeColor: '#E06D53', lineCap: 'round' }
       });
       map.addObject(polyline);
       map.setCenter(end, true);
@@ -33,7 +33,7 @@ function drawLinesSequentially(coords, delay = 2000) {
         // --- FINAL BUBBLE (Persistent) ---
         // Note: We create a new instance and do NOT clean up old ones
         const finalBubble = new H.ui.InfoBubble(end, {
-          content: `<div style="font-weight:bold; font-size:14px; color: #007bff;">Total Distance: ${totalDistance.toFixed(1)} km</div>`,
+          content: `<div style="font-weight:700; font-size:13px; color:#00A896; padding:2px 4px;">Total Distance: ${totalDistance.toFixed(1)} km</div>`,
           offset: { x: 0, y: -25 }
         });
         ui.addBubble(finalBubble);
@@ -77,9 +77,9 @@ function addMarkersAndSetViewBounds() {
   })
   map.addObject(group);
 
-  // Smoothly move to the new point without changing the zoom level automatically
-  map.getViewModel().setLookAtData({
-    position: end
+// Fit view to all markers in the group
+    map.getViewModel().setLookAtData({
+    bounds: group.getBoundingBox()
   }, true);
 }
 
@@ -152,8 +152,15 @@ var platform = new H.service.Platform({
 var defaultLayers = platform.createDefaultLayers();
 
 //Initialize a map
+var globalDarkStyle = new H.map.Style(
+  'https://js.api.here.com/v3/3.1/styles/omv/miami/normal.night.yaml',
+  'https://js.api.here.com/v3/3.1/styles/omv/'
+);
+var vectorLayer = defaultLayers.vector.normal.map;
+vectorLayer.getProvider().setStyle(globalDarkStyle);
+
 var map = new H.Map(document.getElementById('map'),
-  defaultLayers.vector.normal.night,{
+  vectorLayer, {
   center: {lat:-27.1116044, lng:134.733873},
   zoom: 3,
   pixelRatio: window.devicePixelRatio || 1
