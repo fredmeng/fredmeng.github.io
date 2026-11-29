@@ -1,6 +1,4 @@
 function drawLinesSequentially(coords, delay = 2000) {
-  if (!Array.isArray(coords) || coords.length === 0) return;
-
   let index = 0;
   let bubble = null;
   let totalDistance = 0; // Variable to accumulate total
@@ -13,7 +11,7 @@ function drawLinesSequentially(coords, delay = 2000) {
 
       // Calculate distance for this segment
       const segmentDist = calculateDistance(
-        coords[index][0], coords[index][1],
+        coords[index][0], coords[index][1], 
         coords[index + 1][0], coords[index + 1][1]
       );
       totalDistance += segmentDist;
@@ -33,10 +31,7 @@ function drawLinesSequentially(coords, delay = 2000) {
 
       if (isLast) {
         // --- FINAL BUBBLE (Persistent) ---
-        if (bubble) {
-          ui.removeBubble(bubble);
-          bubble = null;
-        }
+        // Note: We create a new instance and do NOT clean up old ones
         const finalBubble = new H.ui.InfoBubble(end, {
           content: `<div style="font-weight:bold; font-size:14px; color: #007bff;">Total Distance: ${totalDistance.toFixed(1)} km</div>`,
           offset: { x: 0, y: -25 }
@@ -84,7 +79,7 @@ function addMarkersAndSetViewBounds() {
 
   // Smoothly move to the new point without changing the zoom level automatically
   map.getViewModel().setLookAtData({
-    bounds: group.getBoundingBox()
+    position: end
   }, true);
 }
 
@@ -156,23 +151,13 @@ var platform = new H.service.Platform({
 });
 var defaultLayers = platform.createDefaultLayers();
 
-var nightLayer =
-  (defaultLayers.vector &&
-    defaultLayers.vector.normal &&
-    (defaultLayers.vector.normal.mapnight || defaultLayers.vector.normal.map)) ||
-  (defaultLayers.raster && defaultLayers.raster.normal && defaultLayers.raster.normal.map);
-
-
 //Initialize a map
-var map = new H.Map(
-  document.getElementById('map'),
-  nightLayer,
-  {
-    center: { lat: -27.1116044, lng: 134.733873 },
-    zoom: 3,
-    pixelRatio: window.devicePixelRatio || 1
-  }
-);
+var map = new H.Map(document.getElementById('map'),
+  defaultLayers.vector.normal.map,{
+  center: {lat:-27.1116044, lng:134.733873},
+  zoom: 3,
+  pixelRatio: window.devicePixelRatio || 1
+});
 
 // add a resize listener to make sure that the map occupies the whole container
 window.addEventListener('resize', () => map.getViewPort().resize());
