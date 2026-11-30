@@ -687,14 +687,54 @@
                 <svg class="w-full h-full object-cover" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <rect width="800" height="450" fill="#FDF2EC" />
                   <rect x="28" y="28" width="744" height="394" rx="22" fill="#FFFFFF" stroke="#D95D24" stroke-opacity="0.22" stroke-width="3" />
-                  <path d="M175 280C265 125 535 125 625 280" stroke="#141D26" stroke-width="26" stroke-linecap="round" opacity="0.12" />
-                  <path d="M175 280C265 125 535 125 625 280" stroke="#1D4ED8" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" />
-                  <circle cx="175" cy="280" r="24" fill="#DC2626" />
-                  <text x="175" y="286" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="800">NSW</text>
-                  <circle cx="400" cy="166" r="24" fill="#FACC15" stroke="#141D26" stroke-width="3" />
-                  <text x="400" y="172" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="13" font-weight="800">HWY</text>
-                  <circle cx="625" cy="280" r="24" fill="#1D4ED8" />
-                  <text x="625" y="286" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="800">VIC/QLD</text>
+                  <!-- Simplified Australia & Tasmania Silhouette -->
+                  <path
+                    d="M250 185C232 198 225 224 235 256C245 286 248 302 254 318C262 332 284 328 310 314C348 294 405 282 448 290C484 297 506 322 522 342C534 355 552 356 576 362C602 368 622 360 636 336C648 315 654 292 664 282C678 270 682 245 676 218C668 182 642 156 614 134C592 117 580 96 574 78C568 62 556 76 555 112C554 146 556 164 536 165C514 166 485 152 476 132C468 114 480 94 464 84C446 74 416 74 404 92C394 108 378 112 356 112C334 112 324 124 312 146C296 172 272 172 250 185Z"
+                    fill="#EBF3F1"
+                    stroke="#1F4E46"
+                    stroke-width="6"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M578 378L624 368C632 366 635 374 630 384L616 414C611 424 601 424 594 414L574 388C570 383 572 379 578 378Z"
+                    fill="#EBF3F1"
+                    stroke="#1F4E46"
+                    stroke-width="5.5"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Route Lines from Sydney to Brisbane, Canberra, Melbourne & Adelaide -->
+                  <path d="M652 268C666 234 662 204 646 184" stroke="#1D4ED8" stroke-width="4.5" stroke-dasharray="8 7" stroke-linecap="round" />
+                  <path d="M652 268C642 276 634 282 626 286" stroke="#D95D24" stroke-width="4.5" stroke-dasharray="8 7" stroke-linecap="round" />
+                  <path d="M652 268C626 306 604 328 584 334" stroke="#1D4ED8" stroke-width="4.5" stroke-dasharray="8 7" stroke-linecap="round" />
+                  <path d="M652 268C614 316 568 322 522 304" stroke="#DC2626" stroke-width="4.5" stroke-dasharray="8 7" stroke-linecap="round" />
+
+                  <!-- City Pins & Labels -->
+                  <!-- Brisbane -->
+                  <circle cx="646" cy="184" r="7.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="658" y="170" width="76" height="22" rx="6" fill="#FFFFFF" stroke="#141D26" stroke-opacity="0.15" />
+                  <text x="696" y="185" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="12" font-weight="700">Brisbane</text>
+
+                  <!-- Sydney (Hub) -->
+                  <circle cx="652" cy="268" r="10" fill="#DC2626" stroke="#FACC15" stroke-width="3" />
+                  <rect x="666" y="254" width="72" height="24" rx="6" fill="#141D26" />
+                  <text x="702" y="270" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">Sydney</text>
+
+                  <!-- Canberra -->
+                  <circle cx="626" cy="286" r="6.5" fill="#D95D24" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="556" y="278" width="64" height="20" rx="5" fill="#FFFFFF" stroke="#141D26" stroke-opacity="0.15" />
+                  <text x="588" y="292" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="11" font-weight="700">Canberra</text>
+
+                  <!-- Melbourne -->
+                  <circle cx="584" cy="334" r="7.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="554" y="344" width="82" height="22" rx="6" fill="#FFFFFF" stroke="#141D26" stroke-opacity="0.15" />
+                  <text x="595" y="359" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="12" font-weight="700">Melbourne</text>
+
+                  <!-- Adelaide -->
+                  <circle cx="522" cy="304" r="7.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="444" y="294" width="72" height="22" rx="6" fill="#FFFFFF" stroke="#141D26" stroke-opacity="0.15" />
+                  <text x="480" y="309" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="12" font-weight="700">Adelaide</text>
+
                   <text x="400" y="392" text-anchor="middle" fill="#141D26" font-family="Inter, sans-serif" font-size="18" font-weight="700">INTERSTATE RELOCATION</text>
                 </svg>
               </div>
