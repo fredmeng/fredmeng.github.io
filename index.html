@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fred Meng (fredmeng.com) — Founder of Cya On The Road. AI travel technology across 100+ countries, Gokuso (acquired by Yahoo), US patent for time-based content filtering, MBA, and 900+ days across six continents." />
+  <title>Fred Meng — Founder @ Cya On The Road | AI Travel Tech &amp; Search</title>
+
+  <!-- Google Fonts: Space Grotesk & Inter for crisp Swiss/Nordic geometric hierarchy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111418',
+            obsidianElevated: '#181D24',
+            alabaster: '#F8FAFC',
+            alabasterCard: '#FFFFFF',
+            gridLine: '#DCE3EC',
+            gridDark: '#262E38',
+            inkPrimary: '#0F172A',
+            inkSecondary: '#475569',
+            cobalt: '#0284C7',
+            cobaltBright: '#38BDF8',
+            cobaltDark: '#0369A1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural topographic contour pattern across light and dark surfaces */
+    .topo-light {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 92% 8%, rgba(2, 132, 199, 0.06) 0%, transparent 38%),
+        url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F172A' stroke-opacity='0.032' stroke-width='1'%3E%3Cpath d='M-20 48 C 50 18, 120 88, 195 52 S 290 25, 350 70'/%3E%3Cpath d='M-20 112 C 65 90, 125 148, 205 110 S 295 95, 350 132'/%3E%3Cpath d='M-20 184 C 45 156, 120 215, 200 176 S 290 162, 350 202'/%3E%3Cpath d='M-20 256 C 75 232, 140 286, 220 250 S 300 238, 350 274'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .topo-dark {
+      background-color: #111418;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.16) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2338BDF8' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M-20 52 C 55 24, 125 94, 200 58 S 290 32, 350 76'/%3E%3Cpath d='M-20 120 C 70 96, 130 156, 210 118 S 295 104, 350 140'/%3E%3Cpath d='M-20 192 C 50 164, 125 224, 205 184 S 290 170, 350 210'/%3E%3Cpath d='M-20 264 C 80 240, 145 294, 225 258 S 300 246, 350 282'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="topo-light text-inkPrimary font-sans antialiased selection:bg-cobalt/20 selection:text-inkPrimary">
+  <!-- Skip to main content for keyboard and screen-reader accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-cobalt focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- Top Swiss Architectural Header -->
+  <header class="sticky top-0 z-40 border-b border-gridDark bg-obsidian/95 text-white backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="group flex items-center gap-3 rounded py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright">
+        <span class="flex h-9 w-9 items-center justify-center rounded border border-cobalt/50 bg-obsidianElevated font-display text-sm font-bold tracking-wider text-cobaltBright transition-colors group-hover:border-cobaltBright">
+          FM
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-base font-bold tracking-tight text-white">FRED MENG</span>
+          <span class="block font-mono text-[11px] uppercase tracking-widest text-slate-400">fredmeng.com // SYD</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex">
+        <a href="#venture" class="rounded px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:bg-obsidianElevated hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright">
+          Venture
+        </a>
+        <a href="#credentials" class="rounded px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:bg-obsidianElevated hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright">
+          Credentials
+        </a>
+        <a href="#timeline" class="rounded px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:bg-obsidianElevated hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright">
+          900+ Days Timeline
+        </a>
+        <a href="#deploy" class="ml-2 rounded border border-cobalt bg-cobalt px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-cobaltDark focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian">
+          Connect &amp; Pages
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-gridDark bg-obsidianElevated text-white transition-colors hover:border-cobaltBright md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright"
+      >
+        <svg id="icon-hamburger" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-gridDark bg-obsidian px-4 py-4 md:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1.5">
+        <a href="#venture" class="mobile-nav-link rounded border border-transparent px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-gridDark hover:bg-obsidianElevated">
+          01 / Cya On The Road Venture
+        </a>
+        <a href="#credentials" class="mobile-nav-link rounded border border-transparent px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-gridDark hover:bg-obsidianElevated">
+          02 / Search, Patent &amp; MBA Credentials
+        </a>
+        <a href="#timeline" class="mobile-nav-link rounded border border-transparent px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-gridDark hover:bg-obsidianElevated">
+          03 / 900+ Days Field Timeline
+        </a>
+        <a href="#deploy" class="mobile-nav-link mt-2 rounded bg-cobalt px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-cobaltDark">
+          04 / Connect &amp; GitHub Pages Setup
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Dark Charcoal / Slate Architectural Hero Band (#111418) -->
+    <section id="top" class="topo-dark border-b border-gridDark text-white">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          <!-- Left Primary Grid Column -->
+          <div class="flex flex-col justify-between border border-gridDark bg-obsidian/80 p-6 sm:p-8 lg:col-span-8">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 rounded border border-cobalt/40 bg-cobalt/15 px-3 py-1 font-mono text-xs font-medium uppercase tracking-wider text-cobaltBright">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cobaltBright"></span>
+                  Founder @ Cya On The Road
+                </span>
+                <span class="rounded border border-gridDark bg-obsidianElevated px-2.5 py-1 font-mono text-xs text-slate-300">
+                  fredmeng.com
+                </span>
+              </div>
+
+              <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
+                Fred Meng
+              </h1>
+
+              <p class="mt-3 font-display text-lg font-medium text-cobaltBright sm:text-xl">
+                AI Travel Tech · Search Systems · Patented Filtering · MBA
+              </p>
+
+              <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
+                Founder of <strong class="font-semibold text-white">Cya On The Road</strong>, building AI-powered travel technology to make exploration across <strong class="font-semibold text-white">100+ countries</strong> more accessible and enjoyable—spanning self-guided audio and walking tours, AI translation, and seamless end-to-end travel experiences.
+              </p>
+
+              <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+                Previously contributed to the launch and development of <strong class="font-semibold text-slate-200">Gokuso</strong> (a search engine acquired by Yahoo), holds a <strong class="font-semibold text-slate-200">US patent for time-based content filtering</strong> for user access, and combines technical/product leadership with an <strong class="font-semibold text-slate-200">MBA</strong>.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-gridDark pt-6">
+              <a
+                href="#timeline"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobaltDark focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright"
+              >
+                <span>Inspect 900+ Days Timeline</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/fredmeng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded border border-gridDark bg-obsidianElevated px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-cobaltBright hover:text-cobaltBright focus:outline-none focus-visible:ring-2 focus-visible:ring-cobaltBright"
+              >
+                <span>LinkedIn Profile</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Structured Metric Spec Column -->
+          <div class="grid grid-cols-2 gap-px border border-gridDark bg-gridDark lg:col-span-4 lg:grid-cols-1">
+            <div class="bg-obsidianElevated p-5 sm:p-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-slate-400">Field Immersion</span>
+              <span class="mt-2 block font-display text-3xl font-bold text-white sm:text-4xl">900+ <span class="text-base font-semibold text-cobaltBright">Days</span></span>
+              <span class="mt-1 block text-xs text-slate-400">Active travel across 6 continents</span>
+            </div>
+
+            <div class="bg-obsidianElevated p-5 sm:p-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-slate-400">Global Footprint</span>
+              <span class="mt-2 block font-display text-3xl font-bold text-white sm:text-4xl">100+ <span class="text-base font-semibold text-cobaltBright">Countries</span></span>
+              <span class="mt-1 block text-xs text-slate-400">AI travel experiences &amp; exploration</span>
+            </div>
+
+            <div class="bg-obsidianElevated p-5 sm:p-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-slate-400">Search &amp; IP</span>
+              <span class="mt-2 block font-display text-xl font-bold text-white sm:text-2xl">Gokuso &rarr; Yahoo</span>
+              <span class="mt-1 block text-xs text-slate-400">US Patent: Time-based content filtering</span>
+            </div>
+
+            <div class="bg-obsidianElevated p-5 sm:p-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-slate-400">Leadership</span>
+              <span class="mt-2 block font-display text-xl font-bold text-white sm:text-2xl">Founder + MBA</span>
+              <span class="mt-1 block text-xs text-slate-400">Product, AI translation &amp; audio tours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Cya On The Road Venture Matrix -->
+    <section id="venture" class="border-b border-gridLine py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-6 border-b border-gridLine pb-8 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">01 / Current Venture</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-inkPrimary sm:text-4xl">
+              Cya On The Road
+            </h2>
+          </div>
+          <p class="text-sm leading-relaxed text-inkSecondary lg:col-span-5 sm:text-base">
+            Applying artificial intelligence to remove friction across 100+ countries—connecting self-guided audio/walking tours, translation, and real-world travel utility.
+          </p>
+        </div>
+
+        <!-- Sharp Architectural Grid Cards -->
+        <div class="mt-8 grid grid-cols-1 gap-px border border-gridLine bg-gridLine md:grid-cols-3">
+          <article class="bg-alabasterCard p-6 sm:p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-cobalt">MODULE 01</span>
+              <span class="rounded border border-gridLine bg-alabaster px-2 py-0.5 font-mono text-[11px] text-inkSecondary">AUDIO &amp; WALKING</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Self-Guided Tours
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkSecondary">
+              Structured audio and walking itineraries that give travelers independent pacing, rich local context, and effortless navigation on foot or on the move.
+            </p>
+          </article>
+
+          <article class="bg-alabasterCard p-6 sm:p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-cobalt">MODULE 02</span>
+              <span class="rounded border border-gridLine bg-alabaster px-2 py-0.5 font-mono text-[11px] text-inkSecondary">AI LANGUAGE</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              AI Translation &amp; Access
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkSecondary">
+              AI-driven translation and smart assistance designed to make cross-border communication and destination discovery accessible to broader audiences.
+            </p>
+          </article>
+
+          <article class="bg-alabasterCard p-6 sm:p-7">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-cobalt">MODULE 03</span>
+              <span class="rounded border border-gridLine bg-alabaster px-2 py-0.5 font-mono text-[11px] text-inkSecondary">100+ COUNTRIES</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Seamless Travel Experiences
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkSecondary">
+              Unified travel tools shaped by 900+ days on the road across six continents—built for practical reliability rather than travel-brochure clichés.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Credentials, Search, Patent, MBA & Stewardship -->
+    <section id="credentials" class="border-b border-gridLine bg-alabasterCard/60 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">02 / Track Record &amp; Credentials</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-inkPrimary sm:text-4xl">
+            Search Engineering, Patented Access &amp; Commercial Strategy
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-inkSecondary sm:text-base">
+            Key milestones across search infrastructure, intellectual property, business leadership, and community heritage preservation.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- Gokuso Search Engine -> Yahoo -->
+          <article class="rounded border border-gridLine bg-alabasterCard p-6 transition-colors hover:border-cobalt">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded bg-cobalt/10 px-2.5 py-1 font-mono text-xs font-semibold text-cobaltDark">SEARCH ENGINE · ACQUIRED BY YAHOO</span>
+              <span class="font-mono text-xs text-inkSecondary">Launch &amp; Development</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Gokuso Search Engine
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
+              Played a key role in developing and launching <strong class="font-semibold text-inkPrimary">Gokuso</strong>, a search engine subsequently acquired by <strong class="font-semibold text-inkPrimary">Yahoo</strong>—building core discipline in search product execution, relevance, and scale.
+            </p>
+          </article>
+
+          <!-- US Patent: Time-Based Content Filtering -->
+          <article class="rounded border border-gridLine bg-alabasterCard p-6 transition-colors hover:border-cobalt">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded bg-cobalt/10 px-2.5 py-1 font-mono text-xs font-semibold text-cobaltDark">US PATENT</span>
+              <span class="font-mono text-xs text-inkSecondary">Temporal Access Control</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Time-Based Content Filtering for User Access
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
+              Holds a <strong class="font-semibold text-inkPrimary">US patent</strong> covering time-based content filtering for user access—demonstrating early invention around time-sensitive information availability and controlled access.
+            </p>
+          </article>
+
+          <!-- MBA & Technical/Business Leadership -->
+          <article class="rounded border border-gridLine bg-alabasterCard p-6 transition-colors hover:border-cobalt">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded bg-cobalt/10 px-2.5 py-1 font-mono text-xs font-semibold text-cobaltDark">MBA CREDENTIAL</span>
+              <span class="font-mono text-xs text-inkSecondary">Strategy + Execution</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Technical, Product &amp; Business Leadership
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
+              Combines an <strong class="font-semibold text-inkPrimary">MBA</strong> with hands-on product and technical execution—aligning engineering architecture, user experience, and sustainable business models.
+            </p>
+          </article>
+
+          <!-- Penguin's Heritage Trail -->
+          <article class="rounded border border-gridLine bg-alabasterCard p-6 transition-colors hover:border-cobalt">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded bg-cobalt/10 px-2.5 py-1 font-mono text-xs font-semibold text-cobaltDark">HERITAGE PRESERVATION</span>
+              <span class="font-mono text-xs text-inkSecondary">Independent Overhaul</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-inkPrimary">
+              Penguin’s Heritage Trail
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
+              Independently managed and overhauled <a href="https://penguinheritagetrail.com.au/" target="_blank" rel="noopener noreferrer" class="font-semibold text-cobalt underline decoration-cobalt/40 underline-offset-4 hover:text-cobaltDark">Penguin’s Heritage Trail</a>, supporting clear digital access to local historical storytelling.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive Expedition & Milestone Filter / Timeline (900+ Days Across 6 Continents) -->
+    <section id="timeline" class="border-b border-gridLine py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-gridLine pb-8 lg:flex-row lg:items-end">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">03 / Expedition &amp; Milestone Timeline</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-inkPrimary sm:text-4xl">
+              900+ Days Across Six Continents
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-inkSecondary">
+            Filter milestones by category or select any entry on the timeline to inspect field notes and product lessons.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter expeditions and milestones">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="timeline-filter-btn min-h-[40px] rounded border border-cobalt bg-cobalt px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+          >
+            All Milestones (6)
+          </button>
+          <button
+            type="button"
+            data-filter="expedition"
+            aria-pressed="false"
+            class="timeline-filter-btn min-h-[40px] rounded border border-gridLine bg-alabasterCard px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-inkSecondary transition-colors hover:border-cobalt hover:text-inkPrimary focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+          >
+            Field Expeditions (4)
+          </button>
+          <button
+            type="button"
+            data-filter="venture"
+            aria-pressed="false"
+            class="timeline-filter-btn min-h-[40px] rounded border border-gridLine bg-alabasterCard px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-inkSecondary transition-colors hover:border-cobalt hover:text-inkPrimary focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+          >
+            Search, IP &amp; Venture (2)
+          </button>
+        </div>
+
+        <!-- Two-Column Timeline List + Active Inspector -->
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Left: Interactive Timeline Entries -->
+          <div id="timeline-list" class="space-y-3 lg:col-span-7">
+            <!-- Populated and managed cleanly via JS with progressive fallback markup -->
+          </div>
+
+          <!-- Right: Sticky Architectural Field Inspector -->
+          <aside aria-label="Selected Milestone Details" class="lg:col-span-5">
+            <div id="inspector-panel" class="sticky top-20 rounded border border-gridDark bg-obsidian p-6 text-white">
+              <div class="flex items-center justify-between gap-2 border-b border-gridDark pb-3">
+                <span id="inspector-code" class="font-mono text-xs font-semibold uppercase tracking-widest text-cobaltBright">LOG // 01</span>
+                <span id="inspector-category" class="rounded border border-gridDark bg-obsidianElevated px-2.5 py-0.5 font-mono text-[11px] uppercase text-slate-300">FIELD EXPEDITION</span>
+              </div>
+
+              <h3 id="inspector-title" class="mt-4 font-display text-2xl font-bold text-white">
+                Swimming in the Amazon River
+              </h3>
+              <p id="inspector-location" class="mt-1 font-mono text-xs text-cobaltBright">
+                South America · 6-Continent / 900+ Days Log
+              </p>
+
+              <p id="inspector-description" class="mt-4 text-sm leading-relaxed text-slate-300">
+                Experienced the scale and remoteness of the Amazon basin firsthand—reinforcing how essential clear context, local awareness, and dependable guidance are when traveling beyond standard routes.
+              </p>
+
+              <div class="mt-5 rounded border border-gridDark bg-obsidianElevated p-4">
+                <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-cobaltBright">
+                  Travel Tech &amp; Product Insight
+                </span>
+                <p id="inspector-insight" class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Great travel products adapt to unpredictable real-world environments without overwhelming the traveler.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="deploy" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Left: Connect & Profile Links -->
+          <div class="lg:col-span-6">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">04 / Connect &amp; Collaborate</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-inkPrimary sm:text-4xl">
+              Entrepreneurs, Technologists &amp; Travelers
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-inkSecondary sm:text-base">
+              Always open to connecting with entrepreneurs, technologists, and fellow explorers on AI travel technology, product building, and adventures across 100+ countries.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a
+                href="https://www.linkedin.com/in/fredmeng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded bg-obsidian px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+              >
+                <span>Connect on LinkedIn</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.fredmeng.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded border border-gridLine bg-alabasterCard px-5 py-2.5 text-sm font-semibold text-inkPrimary transition-colors hover:border-cobalt hover:text-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+              >
+                <span>Visit fredmeng.com</span>
+              </a>
+            </div>
+
+            <!-- Copyable Domain & LinkedIn Rows -->
+            <div class="mt-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-gridLine bg-alabasterCard p-3.5">
+                <div>
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-inkSecondary">Personal Site</span>
+                  <span id="val-domain" class="font-mono text-sm font-semibold text-inkPrimary">https://fredmeng.com</span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-source="val-domain"
+                  class="copy-action min-h-[38px] rounded border border-gridLine bg-alabaster px-3.5 py-1.5 font-mono text-xs font-semibold text-inkPrimary transition-colors hover:border-cobalt hover:text-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                >
+                  Copy URL
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-gridLine bg-alabasterCard p-3.5">
+                <div>
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-inkSecondary">LinkedIn</span>
+                  <span id="val-linkedin" class="font-mono text-sm font-semibold text-inkPrimary">https://www.linkedin.com/in/fredmeng/</span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-source="val-linkedin"
+                  class="copy-action min-h-[38px] rounded border border-gridLine bg-alabaster px-3.5 py-1.5 font-mono text-xs font-semibold text-inkPrimary transition-colors hover:border-cobalt hover:text-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                >
+                  Copy Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Non-blocking Status Message Box (no alert()) -->
+            <div id="status-message" role="status" aria-live="polite" class="mt-3 min-h-[20px] font-mono text-xs font-medium text-cobaltDark"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="border-t border-gridDark bg-obsidian py-8 text-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <p class="font-display text-sm font-bold tracking-wide text-white">FRED MENG // fredmeng.com</p>
+        <p class="mt-0.5 text-xs text-slate-400">Founder @ Cya On The Road · AI Travel Tech, Search &amp; Product Builder</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-mono text-xs text-slate-300">
+        <a href="#venture" class="transition-colors hover:text-cobaltBright">Venture</a>
+        <a href="#credentials" class="transition-colors hover:text-cobaltBright">Credentials</a>
+        <a href="#timeline" class="transition-colors hover:text-cobaltBright">Timeline</a>
+        <a href="https://www.linkedin.com/in/fredmeng/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-cobaltBright">LinkedIn</a>
+        <a href="https://penguinheritagetrail.com.au/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-cobaltBright">Heritage Trail</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Script: Mobile Drawer, Expedition & Milestone Filter/Timeline, and Clipboard Copy -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Mobile Navigation Drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleDrawer(open) {
+        if (!menuBtn || !mobileDrawer) return;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        mobileDrawer.classList.toggle('hidden', !open);
+        if (iconHamburger) iconHamburger.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          toggleDrawer(!isOpen);
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleDrawer(false);
+        });
+      });
+
+      // 2. Expedition & Milestone Timeline Data + Filter + Inspector
+      const milestones = [
+        {
+          id: 'amazon',
+          code: 'LOG // 01',
+          type: 'expedition',
+          typeLabel: 'FIELD EXPEDITION',
+          title: 'Swimming in the Amazon River',
+          meta: 'South America · 900+ Days / 6 Continents',
+          summary: 'Experienced the scale and remoteness of the Amazon basin firsthand—reinforcing how essential clear context, local awareness, and dependable guidance are when traveling beyond standard routes.',
+          insight: 'Great travel products adapt to unpredictable real-world environments without overwhelming the traveler.'
+        },
+        {
+          id: 'kilimanjaro',
+          code: 'LOG // 02',
+          type: 'expedition',
+          typeLabel: 'FIELD EXPEDITION',
+          title: 'Climbing Mount Kilimanjaro',
+          meta: 'East Africa · 900+ Days / 6 Continents',
+          summary: 'Multi-day mountain ascent rewards steady pacing, preparation, and structured stages—mirroring how self-guided audio and walking routes are best experienced step by step.',
+          insight: 'Structured pacing and clear milestones turn ambitious journeys into achievable steps.'
+        },
+        {
+          id: 'greenland',
+          code: 'LOG // 03',
+          type: 'expedition',
+          typeLabel: 'FIELD EXPEDITION',
+          title: 'Visiting Northernmost Communities in Greenland',
+          meta: 'Arctic North Atlantic · 900+ Days / 6 Continents',
+          summary: 'Exploring one of the world’s northernmost communities in Greenland highlights local resilience, seasonal realities, and deep cultural context far off conventional itineraries.',
+          insight: 'Authentic local context and accessibility matter most where infrastructure and language differ sharply.'
+        },
+        {
+          id: 'polar-bears',
+          code: 'LOG // 04',
+          type: 'expedition',
+          typeLabel: 'FIELD EXPEDITION',
+          title: 'Tracking Polar Bears in the Wild',
+          meta: 'Arctic Wilderness · 900+ Days / 6 Continents',
+          summary: 'Tracking wildlife in harsh polar conditions underscores situational awareness, patience, and respect for dynamic terrain and weather.',
+          insight: 'Calm, focused tools help explorers stay present and aware in fast-changing conditions.'
+        },
+        {
+          id: 'gokuso-patent',
+          code: 'MILESTONE // 05',
+          type: 'venture',
+          typeLabel: 'SEARCH & IP',
+          title: 'Gokuso Search Engine & US Patent on Time-Based Filtering',
+          meta: 'Search Systems · Acquired by Yahoo · US Patent',
+          summary: 'Helped develop and launch Gokuso (acquired by Yahoo) and earned a US patent for time-based content filtering for user access.',
+          insight: 'Relevance and access rules are deeply tied to time and user context.'
+        },
+        {
+          id: 'cya-on-the-road',
+          code: 'MILESTONE // 06',
+          type: 'venture',
+          typeLabel: 'CURRENT VENTURE',
+          title: 'Founder @ Cya On The Road (100+ Countries)',
+          meta: 'AI Travel Tech · Audio & Walking Tours · Translation · MBA',
+          summary: 'Building AI-powered travel technology—including self-guided audio/walking tours and AI translation—for explorers across 100+ countries, pairing an MBA with technical and product leadership.',
+          insight: 'Combining AI translation, self-guided storytelling, and practical travel utility lowers barriers worldwide.'
+        }
+      ];
+
+      let activeFilter = 'all';
+      let selectedId = milestones[0].id;
+
+      const timelineList = document.getElementById('timeline-list');
+      const filterButtons = document.querySelectorAll('.timeline-filter-btn');
+
+      const inspectorCode = document.getElementById('inspector-code');
+      const inspectorCategory = document.getElementById('inspector-category');
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorLocation = document.getElementById('inspector-location');
+      const inspectorDescription = document.getElementById('inspector-description');
+      const inspectorInsight = document.getElementById('inspector-insight');
+
+      function updateInspector(item) {
+        if (!item) return;
+        if (inspectorCode) inspectorCode.textContent = item.code;
+        if (inspectorCategory) inspectorCategory.textContent = item.typeLabel;
+        if (inspectorTitle) inspectorTitle.textContent = item.title;
+        if (inspectorLocation) inspectorLocation.textContent = item.meta;
+        if (inspectorDescription) inspectorDescription.textContent = item.summary;
+        if (inspectorInsight) inspectorInsight.textContent = item.insight;
+      }
+
+      function renderTimeline() {
+        if (!timelineList) return;
+        const filtered = activeFilter === 'all'
+          ? milestones
+          : milestones.filter(function (m) { return m.type === activeFilter; });
+
+        if (!filtered.some(function (m) { return m.id === selectedId; }) && filtered.length > 0) {
+          selectedId = filtered[0].id;
+        }
+
+        timelineList.innerHTML = '';
+
+        filtered.forEach(function (item) {
+          const isSelected = item.id === selectedId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = isSelected
+            ? 'w-full rounded border-2 border-cobalt bg-alabasterCard p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt'
+            : 'w-full rounded border border-gridLine bg-alabasterCard p-4 text-left transition-all hover:border-cobalt/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt';
+
+          btn.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-mono text-xs font-bold text-cobalt">' + item.code + '</span>' +
+              '<span class="rounded border border-gridLine bg-alabaster px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-inkSecondary">' + item.typeLabel + '</span>' +
+            '</div>' +
+            '<div class="mt-2 font-display text-base font-bold text-inkPrimary sm:text-lg">' + item.title + '</div>' +
+            '<div class="mt-1 font-mono text-xs text-inkSecondary">' + item.meta + '</div>';
+
+          btn.addEventListener('click', function () {
+            selectedId = item.id;
+            updateInspector(item);
+            renderTimeline();
+          });
+
+          timelineList.appendChild(btn);
+        });
+
+        const currentItem = milestones.find(function (m) { return m.id === selectedId; }) || filtered[0];
+        updateInspector(currentItem);
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextFilter = btn.getAttribute('data-filter') || 'all';
+          activeFilter = nextFilter;
+
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            if (active) {
+              b.classList.remove('border-gridLine', 'bg-alabasterCard', 'text-inkSecondary');
+              b.classList.add('border-cobalt', 'bg-cobalt', 'text-white');
+            } else {
+              b.classList.remove('border-cobalt', 'bg-cobalt', 'text-white');
+              b.classList.add('border-gridLine', 'bg-alabasterCard', 'text-inkSecondary');
+            }
+          });
+
+          renderTimeline();
+        });
+      });
+
+      renderTimeline();
+
+      // 3. Copy Helper with iframe-safe fallback
+      const copyButtons = document.querySelectorAll('.copy-action');
+      const statusMessage = document.getElementById('status-message');
+
+      function setStatus(msg) {
+        if (statusMessage) {
+          statusMessage.textContent = msg;
+        }
+      }
+
+      function execCommandCopy(text) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (e) {
+          success = false;
+        }
+        document.body.removeChild(helper);
+        return success;
+      }
+
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sourceId = btn.getAttribute('data-copy-source');
+          const el = sourceId ? document.getElementById(sourceId) : null;
+          const text = el ? el.textContent.trim() : '';
+          if (!text) return;
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(
+              function () {
+                setStatus('Copied to clipboard: ' + text);
+              },
+              function () {
+                const ok = execCommandCopy(text);
+                setStatus(ok ? 'Copied to clipboard: ' + text : 'Copy manually: ' + text);
+              }
+            );
+          } else {
+            const ok = execCommandCopy(text);
+            setStatus(ok ? 'Copied to clipboard: ' + text : 'Copy manually: ' + text);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
