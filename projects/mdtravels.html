@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>長江三峽與大灣區之旅 - 互動地圖</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        
+        /* 側邊欄樣式 */
+        .sidebar {
+            position: absolute; top: 0; left: 0; width: 320px; height: 100vh; 
+            z-index: 1000; background: rgba(255, 255, 255, 0.95); 
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1); overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+        .route-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .route-card:hover {
+            transform: translateX(5px);
+            background-color: #f3f4f6;
+        }
+        .route-card.active {
+            border-left: 4px solid #3b82f6;
+            background-color: #eff6ff;
+        }
+        
+        /* 動畫圖標樣式 (確保 Emoji 不會被 Leaflet 預設樣式干擾) */
+        .animated-icon {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s linear;
+        }
+
+        /* 手機版 RWD */
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: 40vh; bottom: 0; top: auto; }
+        }
+    </style>
+</head>
+<body class="m-0 p-0">
+
+    <!-- 側邊欄 UI -->
+    <div class="sidebar p-5 flex flex-col gap-4">
+        <h1 class="text-2xl font-bold text-gray-800">🗺️ 長江三峽之旅</h1>
+        <p class="text-sm text-gray-500">點擊路線卡片可聚焦地圖，或一鍵播放旅程動畫。</p>
+        
+        <button id="btn-play-all" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+            ▶️ 播放完整旅程動畫
+        </button>
+
+        <div class="flex flex-col gap-3 mt-2" id="route-list">
+            <!-- 路線卡片會由 JS 動態生成或寫死 -->
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="flight1">
+                <div class="font-bold text-blue-600">✈️ 去程飛機</div>
+                <div class="text-sm text-gray-600">高雄 ➔ 香港 ➔ 重慶</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="cruise">
+                <div class="font-bold text-cyan-700">🚢 長江郵輪</div>
+                <div class="text-sm text-gray-600">重慶 ➔ 宜昌 (順流而下)</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="hsr">
+                <div class="font-bold text-orange-600">🚄 高鐵</div>
+                <div class="text-sm text-gray-600">宜昌 ➔ 荊州 ➔ 武漢 (OSRM真實路線)</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="flight2">
+                <div class="font-bold text-blue-600">✈️ 回程飛機</div>
+                <div class="text-sm text-gray-600">武漢 ➔ 香港 ➔ 高雄</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 地圖容器 -->
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // ==========================================
+        // 1. 初始化地圖與底圖
+        // ==========================================
+        const map = L.map('map', { zoomControl: false }).setView([28.5, 110.0], 5);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 19
+        }).addTo(map);
+
+        // ==========================================
+        // 2. 定義城市座標 [lat, lon]
+        // ==========================================
+        const cities = {
+            kaohsiung: [22.6273, 120.3014],
+            hongkong:  [22.3193, 114.1694],
+            chongqing: [29.4316, 106.9123],
+            yichang:   [30.7008, 111.2865],
+            jingzhou:  [30.3340, 112.2397],
+            wuhan:     [30.5928, 114.3055]
+        };
+
+        // 長江郵輪途經座標 (模擬三峽沿江而下)
+        const yangtzeCruiseCoords = [
+            cities.chongqing, [30.8, 108.4], [31.0, 109.4], 
+            [31.0, 109.8], [31.0, 110.5], cities.yichang
+        ];
+
+        // ==========================================
+        // 3. 繪製靜態路線
+        // ==========================================
+        const routes = {};
+        
+        // 飛機去程
+        routes.flight1 = L.polyline([cities.kaohsiung, cities.hongkong, cities.chongqing], {
+            color: '#3b82f6', weight: 2, dashArray: '5, 10', opacity: 0.8
+        }).addTo(map);
+
+        // 長江郵輪
+        routes.cruise = L.polyline(yangtzeCruiseCoords, {
+            color: '#0891b2', weight: 5, opacity: 0.9
+        }).addTo(map);
+
+        // 飛機回程
+        routes.flight2 = L.polyline([cities.wuhan, cities.hongkong, cities.kaohsiung], {
+            color: '#3b82f6', weight: 2, dashArray: '5, 10', opacity: 0.8
+        }).addTo(map);
+
+        // 城市標記
+        Object.keys(cities).forEach(key => {
+            L.marker(cities[key]).addTo(map)
+                .bindPopup(`<b>${key.toUpperCase()}</b>`);
+        });
+
+        // ==========================================
+        // 4. 進階功能 A: OSRM 獲取真實高鐵路線
+        // ==========================================
+        async function fetchHSRRoute() {
+            // OSRM 需要 [lon, lat] 格式
+            const coords = [
+                [cities.yichang[1], cities.yichang[0]],
+                [cities.jingzhou[1], cities.jingzhou[0]],
+                [cities.wuhan[1], cities.wuhan[0]]
+            ];
+            const url = `https://router.project-osrm.org/route/v1/driving/${coords.map(c => c.join(',')).join(';')}?overview=full&geometries=geojson`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                if (data.routes && data.routes.length > 0) {
+                    // 將 OSRM 的 [lon, lat] 轉回 Leaflet 的 [lat, lon]
+                    return data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                }
+            } catch (error) {
+                console.warn("OSRM 請求失敗，使用預設直線", error);
+            }
+            return [cities.yichang, cities.jingzhou, cities.wuhan]; // Fallback
+        }
+
+        // 非同步繪製高鐵
+        fetchHSRRoute().then(hsrCoords => {
+            routes.hsr = L.polyline(hsrCoords, {
+                color: '#ea580c', weight: 4, opacity: 0.9
+            }).addTo(map);
+            
+            // 高鐵路線載入後，初始化高鐵動畫圖標
+            initAnimatedMarker('hsr', hsrCoords, '🚄', 5000, -90); 
+        });
+
+        // ==========================================
+        // 5. 進階功能 B: 動態移動動畫邏輯
+        // ==========================================
+        
+        // 計算兩點之間的方位角 (Bearing)，用於旋轉圖標
+        function getBearing(start, end) {
+            const lat1 = start.lat * Math.PI / 180;
+            const lat2 = end.lat * Math.PI / 180;
+            const lng1 = start.lng * Math.PI / 180;
+            const lng2 = end.lng * Math.PI / 180;
+            const y = Math.sin(lng2 - lng1) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(lng2 - lng1);
+            let bearing = Math.atan2(y, x) * 180 / Math.PI;
+            return (bearing + 360) % 360;
+        }
+
+        // 核心動畫函數
+        function animateMarkerAlongPath(marker, latlngs, duration, iconRotationOffset, onComplete) {
+            let totalDistance = 0;
+            const distances = [0];
+            
+            // 預計算每段距離
+            for (let i = 1; i < latlngs.length; i++) {
+                totalDistance += latlngs[i-1].distanceTo(latlngs[i]);
+                distances.push(totalDistance);
+            }
+
+            let startTime = null;
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const currentDistance = progress * totalDistance;
+
+                // 尋找當前所在的線段
+                let i = 1;
+                while (i < distances.length && distances[i] < currentDistance) i++;
+                
+                if (i >= latlngs.length) {
+                    if (onComplete) onComplete();
+                    return;
+                }
+
+                // 線性插值計算當前座標
+                const segStart = distances[i-1];
+                const segEnd = distances[i];
+                const segProgress = (currentDistance - segStart) / (segEnd - segStart);
+
+                const p1 = latlngs[i-1];
+                const p2 = latlngs[i];
+                const lat = p1.lat + (p2.lat - p1.lat) * segProgress;
+                const lng = p1.lng + (p2.lng - p1.lng) * segProgress;
+
+                marker.setLatLng([lat, lng]);
+
+                // 旋轉圖標 (iconRotationOffset 用於修正不同 Emoji 的預設朝向)
+                const bearing = getBearing(p1, p2);
+                const el = marker.getElement();
+                if (el) {
+                    el.style.transform = `rotate(${bearing + iconRotationOffset}deg)`;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    if (onComplete) onComplete();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // 初始化動畫圖標
+        function initAnimatedMarker(routeKey, latlngs, emoji, duration, rotationOffset) {
+            const icon = L.divIcon({
+                html: `<div class="animated-icon">${emoji}</div>`,
+                className: '',
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+            
+            const marker = L.marker(latlngs[0], { icon: icon }).addTo(map);
+            
+            // 將 marker 和設定存入 routes 物件，方便後續呼叫
+            routes[routeKey].marker = marker;
+            routes[routeKey].duration = duration;
+            routes[routeKey].rotationOffset = rotationOffset;
+        }
+
+        // 初始化飛機與郵輪動畫 (高鐵在 OSRM 回傳後初始化)
+        initAnimatedMarker('flight1', routes.flight1.getLatLngs(), '✈️', 8000, 0);
+        initAnimatedMarker('cruise', routes.cruise.getLatLngs(), '🚢', 10000, 0);
+        initAnimatedMarker('flight2', routes.flight2.getLatLngs(), '✈️', 8000, 0);
+
+        // ==========================================
+        // 6. UI 互動與事件綁定
+        // ==========================================
+        
+        // 側邊欄卡片點擊聚焦
+        document.querySelectorAll('.route-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const routeKey = card.dataset.route;
+                if (routes[routeKey]) {
+                    // 高亮效果
+                    document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    
+                    // 地圖聚焦
+                    map.flyToBounds(routes[routeKey].getBounds().pad(0.5), { duration: 1.5 });
+                }
+            });
+        });
+
+        // 播放完整旅程動畫
+        document.getElementById('btn-play-all').addEventListener('click', async () => {
+            const sequence = ['flight1', 'cruise', 'hsr', 'flight2'];
+            
+            // 確保高鐵路線已載入
+            if (!routes.hsr) {
+                alert("高鐵路線正在向 OSRM 請求中，請稍後再試！");
+                return;
+            }
+
+            // 先將地圖縮小至全景
+            map.flyToBounds(routes.flight1.getBounds().pad(0.2), { duration: 2 });
+
+            // 依序播放動畫
+            for (let i = 0; i < sequence.length; i++) {
+                const key = sequence[i];
+                const route = routes[key];
+                
+                // 聚焦當前路段
+                map.flyToBounds(route.getBounds().pad(0.5), { duration: 1.5 });
+                
+                // 高亮側邊欄
+                document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+                document.querySelector(`.route-card[data-route="${key}"]`).classList.add('active');
+
+                // 等待地圖飛行動畫完成 (約 1.5 秒)
+                await new Promise(r => setTimeout(r, 1600));
+
+                // 執行移動動畫，並等待其完成
+                await new Promise(resolve => {
+                    animateMarkerAlongPath(route.marker, route.getLatLngs(), route.duration, route.rotationOffset, resolve);
+                });
+                
+                // 到達後稍微停留
+                await new Promise(r => setTimeout(r, 1000));
+            }
+            
+            // 旅程結束，回到全景
+            map.flyToBounds(routes.flight1.getBounds().pad(0.2), { duration: 2 });
+        });
+
+    </script>
+</body>
+</html>
