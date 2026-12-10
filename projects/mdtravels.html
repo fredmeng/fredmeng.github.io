@@ -76,6 +76,18 @@
             ▶️ 播放完整旅程動畫
         </button>
 
+        <div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
+            <div class="flex flex-col">
+                <span class="text-xs font-semibold text-gray-700">🎵 背景音樂</span>
+                <span id="bgm-status" class="text-[11px] text-gray-500">隨動畫自動播放（可手動切換）</span>
+            </div>
+            <button id="btn-bgm-toggle" type="button" aria-pressed="false" class="text-xs font-semibold px-2.5 py-1.5 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 transition">
+                靜音 / 播放
+            </button>
+        </div>
+
+        <audio id="bgm-audio" src="mdtravels.mp3" loop preload="auto"></audio>
+
         <div id="status-message" class="text-xs text-gray-500 min-h-[1rem]" role="status" aria-live="polite"></div>
 
         <div class="flex flex-col gap-3 mt-1" id="route-list">
@@ -512,9 +524,126 @@
             });
         });
 
+        // 背景音樂控制（支援音檔播放與 Web Audio 柔和備援音景）
+        const bgmAudio = document.getElementById("bgm-audio");
+        const bgmToggleBtn = document.getElementById("btn-bgm-toggle");
+        const bgmStatusEl = document.getElementById("bgm-status");
+
+        let audioCtx = null;
+        let ambientNodes = null;
+        let isBgmPlaying = false;
+        let isMutedByUser = false;
+
+        function startFallbackAmbient() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return false;
+
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            if (ambientNodes) return true;
+
+            // 柔和五聲音階和弦墊底（C4, G4, A4, D5, E5）
+            const freqs = [261.63, 392.00, 440.00, 587.33, 659.25];
+            const masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.5);
+            masterGain.connect(audioCtx.destination);
+
+            const oscs = freqs.map((f, idx) => {
+                const osc = audioCtx.createOscillator();
+                const voiceGain = audioCtx.createGain();
+                osc.type = idx % 2 === 0 ? "sine" : "triangle";
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                voiceGain.gain.setValueAtTime(1 / freqs.length, audioCtx.currentTime);
+                osc.connect(voiceGain);
+                voiceGain.connect(masterGain);
+                osc.start();
+                return osc;
+            });
+
+            ambientNodes = { oscs, masterGain };
+            return true;
+        }
+
+        function stopFallbackAmbient() {
+            if (ambientNodes && audioCtx) {
+                const now = audioCtx.currentTime;
+                ambientNodes.masterGain.gain.cancelScheduledValues(now);
+                ambientNodes.masterGain.gain.setValueAtTime(Math.max(ambientNodes.masterGain.gain.value, 0.001), now);
+                ambientNodes.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+                const oldOscs = ambientNodes.oscs;
+                setTimeout(() => {
+                    oldOscs.forEach((o) => {
+                        try { o.stop(); o.disconnect(); } catch (_) {}
+                    });
+                }, 450);
+                ambientNodes = null;
+            }
+        }
+
+        function updateBgmUI() {
+            if (isBgmPlaying) {
+                bgmToggleBtn.textContent = "⏸ 暫停音樂";
+                bgmToggleBtn.setAttribute("aria-pressed", "true");
+                bgmToggleBtn.className = "text-xs font-semibold px-2.5 py-1.5 rounded bg-blue-100 hover:bg-blue-200 text-blue-700 transition";
+                bgmStatusEl.textContent = "背景音樂播放中";
+            } else {
+                bgmToggleBtn.textContent = "▶️ 播放音樂";
+                bgmToggleBtn.setAttribute("aria-pressed", "false");
+                bgmToggleBtn.className = "text-xs font-semibold px-2.5 py-1.5 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 transition";
+                bgmStatusEl.textContent = isMutedByUser ? "已靜音 / 暫停" : "隨動畫自動播放（可手動切換）";
+            }
+        }
+
+        async function playBackgroundMusic(force = false) {
+            if (isMutedByUser && !force) return;
+            if (force) isMutedByUser = false;
+
+            if (bgmAudio) {
+                try {
+                    await bgmAudio.play();
+                    isBgmPlaying = true;
+                    updateBgmUI();
+                    return;
+                } catch (_) {
+                    // 若尚未放置 bgm.mp3 或瀏覽器阻擋音檔，改用內建柔和備援音景
+                }
+            }
+
+            if (startFallbackAmbient()) {
+                isBgmPlaying = true;
+                updateBgmUI();
+            }
+        }
+
+        function pauseBackgroundMusic(byUser = false) {
+            if (byUser) isMutedByUser = true;
+            if (bgmAudio && !bgmAudio.paused) {
+                bgmAudio.pause();
+            }
+            stopFallbackAmbient();
+            isBgmPlaying = false;
+            updateBgmUI();
+        }
+
+        bgmToggleBtn.addEventListener("click", () => {
+            if (isBgmPlaying) {
+                pauseBackgroundMusic(true);
+            } else {
+                playBackgroundMusic(true);
+            }
+        });
+
+        updateBgmUI();
+
         // 9. 播放完整旅程動畫
         playAllBtn.addEventListener("click", async () => {
             const sequence = ["flight1", "cruise", "hsr", "flight2"];
+            await playBackgroundMusic(false);
 
             cancelActivePlayback();
             const currentToken = playbackToken;
