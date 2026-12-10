@@ -53,4 +53,293 @@
 <body class="m-0 p-0">
 
     <div class="sidebar p-5 flex flex-col gap-4">
-        <h1 class="text-2
+        <h1 class="text-2xl font-bold text-gray-800">🗺️ 長江三峽之旅</h1>
+        <p class="text-sm text-gray-500">點擊路線卡片可聚焦地圖，或一鍵播放旅程動畫。</p>
+        
+        <button id="btn-play-all" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+            ▶️ 播放完整旅程動畫
+        </button>
+
+        <div class="flex flex-col gap-3 mt-2" id="route-list">
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="flight1">
+                <div class="font-bold text-blue-600">✈️ 去程飛機</div>
+                <div class="text-sm text-gray-600">高雄 ➔ 香港 ➔ 重慶</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="cruise">
+                <div class="font-bold text-cyan-700">🚢 長江郵輪</div>
+                <div class="text-sm text-gray-600">重慶 ➔ 宜昌 (精緻三峽航道)</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="hsr">
+                <div class="font-bold text-orange-600">🚄 高鐵</div>
+                <div class="text-sm text-gray-600">宜昌 ➔ 荊州 ➔ 武漢 (OSRM真實路線)</div>
+            </div>
+            <div class="route-card p-3 border border-gray-200 rounded-lg" data-route="flight2">
+                <div class="font-bold text-blue-600">✈️ 回程飛機</div>
+                <div class="text-sm text-gray-600">武漢 ➔ 香港 ➔ 高雄</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // 1. 初始化地圖
+        const map = L.map('map', { zoomControl: false }).setView([28.5, 110.0], 5);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // 2. 城市座標
+        const cities = {
+            kaohsiung: [22.6273, 120.3014],
+            hongkong:  [22.3193, 114.1694],
+            chongqing: [29.563, 106.551], // 調整至朝天門碼頭附近
+            yichang:   [30.700, 111.290], // 調整至宜昌港附近
+            jingzhou:  [30.3340, 112.2397],
+            wuhan:     [30.5928, 114.3055]
+        };
+
+        // 3. 精緻版長江航道座標 (重慶 -> 宜昌，順流而下)
+        // 包含三峽段關鍵節點，讓線條完美貼合長江河道
+        const yangtzeCruiseCoords = [
+            [29.563, 106.551], // 重慶朝天門
+            [29.600, 106.800], // 長壽湖入口
+            [29.705, 107.390], // 涪陵 (烏江交匯)
+            [29.860, 107.730], // 豐都 (鬼城)
+            [30.050, 107.900], // 忠縣上游
+            [30.290, 108.030], // 忠縣 (石寶寨)
+            [30.450, 108.150], // 萬州下游
+            [30.800, 108.400], // 萬州
+            [30.900, 108.550], // 雲陽附近
+            [30.930, 108.700], // 雲陽 (張飛廟)
+            [31.000, 109.000], // 奉節上游
+            [31.040, 109.460], // 奉節 (瞿塘峽入口 - 夔門)
+            [31.050, 109.600], // 巫峽入口
+            [31.070, 109.880], // 巫山 (巫峽 - 神女峰)
+            [31.050, 110.100], // 西陵峽上游
+            [31.040, 110.340], // 巴東
+            [30.950, 110.600], // 秭歸上游
+            [30.830, 110.980], // 秭歸 (三峽大壩/葛洲壩)
+            [30.750, 111.100], // 宜昌上游
+            [30.700, 111.290]  // 宜昌
+        ];
+
+        // 4. 繪製靜態路線
+        const routes = {};
+        
+        routes.flight1 = L.polyline([cities.kaohsiung, cities.hongkong, cities.chongqing], {
+            color: '#3b82f6', weight: 2, dashArray: '5, 10', opacity: 0.8
+        }).addTo(map);
+
+        // 精緻版長江郵輪路線 (雙層線條增加立體感)
+        const cruiseShadow = L.polyline(yangtzeCruiseCoords, {
+            color: '#0e7490', weight: 8, opacity: 0.3, lineCap: 'round', lineJoin: 'round'
+        }).addTo(map); // 外層陰影
+        
+        routes.cruise = L.polyline(yangtzeCruiseCoords, {
+            color: '#06b6d4', weight: 4, opacity: 0.9, lineCap: 'round', lineJoin: 'round'
+        }).addTo(map); // 內層主線
+
+        routes.flight2 = L.polyline([cities.wuhan, cities.hongkong, cities.kaohsiung], {
+            color: '#3b82f6', weight: 2, dashArray: '5, 10', opacity: 0.8
+        }).addTo(map);
+
+        Object.keys(cities).forEach(key => {
+            L.marker(cities[key]).addTo(map).bindPopup(`<b>${key.toUpperCase()}</b>`);
+        });
+
+        // 5. OSRM 獲取真實高鐵路線
+        async function fetchHSRRoute() {
+            const coords = [
+                [cities.yichang[1], cities.yichang[0]],
+                [cities.jingzhou[1], cities.jingzhou[0]],
+                [cities.wuhan[1], cities.wuhan[0]]
+            ];
+            const url = `https://router.project-osrm.org/route/v1/driving/${coords.map(c => c.join(',')).join(';')}?overview=full&geometries=geojson`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                if (data.routes && data.routes.length > 0) {
+                    return data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                }
+            } catch (error) {
+                console.warn("OSRM 請求失敗，使用預設直線", error);
+            }
+            return [cities.yichang, cities.jingzhou, cities.wuhan];
+        }
+
+        // 6. 核心動畫邏輯
+        function getBearing(start, end) {
+            const lat1 = start.lat * Math.PI / 180;
+            const lat2 = end.lat * Math.PI / 180;
+            const lng1 = start.lng * Math.PI / 180;
+            const lng2 = end.lng * Math.PI / 180;
+            const y = Math.sin(lng2 - lng1) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(lng2 - lng1);
+            let bearing = Math.atan2(y, x) * 180 / Math.PI;
+            return (bearing + 360) % 360;
+        }
+
+        function animateMarkerAlongPath(marker, latlngs, duration, iconRotationOffset, onComplete) {
+            let totalDistance = 0;
+            const distances = [0];
+            
+            for (let i = 1; i < latlngs.length; i++) {
+                totalDistance += latlngs[i-1].distanceTo(latlngs[i]);
+                distances.push(totalDistance);
+            }
+
+            let startTime = null;
+            
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentDistance = progress * totalDistance;
+
+                let i = 1;
+                while (i < distances.length && distances[i] < currentDistance) {
+                    i++;
+                }
+                
+                if (i >= latlngs.length) {
+                    marker.setLatLng(latlngs[latlngs.length - 1]);
+                    const el = marker.getElement();
+                    if (el) {
+                        const iconEl = el.querySelector('.animated-icon');
+                        if (iconEl) {
+                            const p1 = latlngs[latlngs.length - 2];
+                            const p2 = latlngs[latlngs.length - 1];
+                            const bearing = getBearing(p1, p2);
+                            iconEl.style.transform = `rotate(${bearing + iconRotationOffset}deg)`;
+                        }
+                    }
+                    if (onComplete) onComplete();
+                    return;
+                }
+
+                const segStart = distances[i-1];
+                const segEnd = distances[i];
+                const segLength = segEnd - segStart;
+                const segProgress = segLength > 0 ? (currentDistance - segStart) / segLength : 0;
+
+                const p1 = latlngs[i-1];
+                const p2 = latlngs[i];
+                const lat = p1.lat + (p2.lat - p1.lat) * segProgress;
+                const lng = p1.lng + (p2.lng - p1.lng) * segProgress;
+
+                marker.setLatLng([lat, lng]);
+
+                const el = marker.getElement();
+                if (el) {
+                    const iconEl = el.querySelector('.animated-icon');
+                    if (iconEl) {
+                        const bearing = getBearing(p1, p2);
+                        iconEl.style.transform = `rotate(${bearing + iconRotationOffset}deg)`;
+                    }
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    if (onComplete) onComplete();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function initAnimatedMarker(routeKey, latlngs, emoji, duration, rotationOffset) {
+            const icon = L.divIcon({
+                html: `<div class="animated-icon">${emoji}</div>`,
+                className: '',
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+            
+            const marker = L.marker(latlngs[0], { icon: icon, zIndexOffset: 1000 }).addTo(map);
+            
+            routes[routeKey].marker = marker;
+            routes[routeKey].duration = duration;
+            routes[routeKey].rotationOffset = rotationOffset;
+        }
+
+        // 初始化動畫圖標 (郵輪時間拉長，因為路線變長且要欣賞風景)
+        initAnimatedMarker('flight1', routes.flight1.getLatLngs(), '✈️', 6000, 0);
+        initAnimatedMarker('cruise', routes.cruise.getLatLngs(), '🚢', 12000, 0);
+        initAnimatedMarker('flight2', routes.flight2.getLatLngs(), '✈️', 6000, 0);
+
+        // 非同步初始化高鐵
+        fetchHSRRoute().then(hsrCoords => {
+            routes.hsr = L.polyline(hsrCoords, {
+                color: '#ea580c', weight: 4, opacity: 0.9, lineCap: 'round', lineJoin: 'round'
+            }).addTo(map);
+            initAnimatedMarker('hsr', hsrCoords, '🚄', 5000, -90);
+        });
+
+        // 7. UI 互動
+        document.querySelectorAll('.route-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const routeKey = card.dataset.route;
+                if (routes[routeKey]) {
+                    document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    map.flyToBounds(routes[routeKey].getBounds().pad(0.5), { duration: 1.5 });
+                }
+            });
+        });
+
+        function waitForMapMoveEnd() {
+            return new Promise(resolve => {
+                if (!map._animatingZoom && !map._panAnim) {
+                    resolve();
+                } else {
+                    map.once('moveend', resolve);
+                }
+            });
+        }
+
+        document.getElementById('btn-play-all').addEventListener('click', async () => {
+            const sequence = ['flight1', 'cruise', 'hsr', 'flight2'];
+            
+            if (!routes.hsr) {
+                alert("高鐵路線正在載入中，請稍後再試！");
+                return;
+            }
+
+            const btn = document.getElementById('btn-play-all');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            for (let i = 0; i < sequence.length; i++) {
+                const key = sequence[i];
+                const route = routes[key];
+                
+                document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+                document.querySelector(`.route-card[data-route="${key}"]`).classList.add('active');
+
+                map.flyToBounds(route.getBounds().pad(0.5), { duration: 1.5 });
+                
+                await waitForMapMoveEnd();
+                await new Promise(r => setTimeout(r, 300));
+
+                await new Promise(resolve => {
+                    animateMarkerAlongPath(route.marker, route.getLatLngs(), route.duration, route.rotationOffset, resolve);
+                });
+                
+                await new Promise(r => setTimeout(r, 800));
+            }
+            
+            map.flyToBounds(routes.flight1.getBounds().pad(0.2), { duration: 2 });
+            
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        });
+    </script>
+</body>
+</html>
